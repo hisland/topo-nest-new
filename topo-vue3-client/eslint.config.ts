@@ -19,10 +19,21 @@ export default defineConfigWithVueTs(
 
   pluginVue.configs['flat/essential'],
   vueTsConfigs.recommended,
-  
+
   {
     ...pluginVitest.configs.recommended,
     files: ['src/**/__tests__/*'],
   },
   skipFormatting,
+
+  {
+    rules: {
+      '@typescript-eslint/no-unused-vars': 'off',
+      'vue/no-unused-vars': 'off',
+      eqeqeq: 'error',
+      'vue/eqeqeq': 'error',
+      'prefer-const': 'error',
+      'vue/no-mutating-props': ['error', { shallowOnly: true }],
+    },
+  },
 )
