@@ -8,5 +8,10 @@ export const useCounterStore = defineStore('counter', () => {
     count.value++
   }
 
-  return { count, doubleCount, increment }
+  const obj = {
+    count,
+    doubleCount,
+    increment,
+  }
+  return obj
 })
