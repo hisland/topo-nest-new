@@ -15,6 +15,7 @@ const elmSize = useElementSize(containerRef)
 watchDebounced(
   () => [elmSize.width.value, elmSize.height.value],
   ([newWidth, newHeight]) => {
+    console.log('TopoCanvas watchDebounced', newWidth, newHeight)
     if (newWidth && newHeight) {
       topoEditorThree?.updateSize(newWidth, newHeight)
     }
@@ -25,7 +26,13 @@ watchDebounced(
 onMounted(() => {
   console.log('TopoCanvas onMounted')
   if (containerRef.value) {
-    topoEditorThree = new TopoEditorThree(containerRef.value)
+    console.log('TopoCanvas onMounted elmSize.width.value', elmSize.width.value)
+    console.log('TopoCanvas onMounted elmSize.height.value', elmSize.height.value)
+    topoEditorThree = new TopoEditorThree(
+      containerRef.value,
+      elmSize.width.value,
+      elmSize.height.value,
+    )
   }
 })
 onBeforeUnmount(() => {

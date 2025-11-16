@@ -1,7 +1,7 @@
 <template>
   <LayoutUpDown style="height: 100%">
     <template #up>
-      <TopBar :experiment-name="experimentName" />
+      <TopBar />
     </template>
     <template #down>
       <BottomBar />
@@ -23,7 +23,7 @@
 </template>
 
 <script setup lang="ts">
-import { ref } from 'vue'
+import { onMounted, ref } from 'vue'
 import TopBar from './components/TopBar.vue'
 import LeftSidebar from './components/LeftSidebar.vue'
 import RightSidebar from './components/RightSidebar.vue'
@@ -33,7 +33,13 @@ import BottomBar from './components/BottomBar.vue'
 import LayoutUpDown from '@/components/LayoutUpDown/LayoutUpDown.vue'
 import LayoutLeftRight from '@/components/LayoutLeftRight/LayoutLeftRight.vue'
 
-const experimentName = ref<string | undefined>(undefined)
+import { useTopoEditorData } from './useTopoEditorData'
+const topoEditorData = useTopoEditorData()
+
+onMounted(async () => {
+  await topoEditorData.loadTopoData()
+  console.log('topoEditorData: ', topoEditorData.topoData)
+})
 </script>
 
 <style scoped lang="scss"></style>
