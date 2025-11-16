@@ -1,0 +1,46 @@
+<template>
+  <div class="containerRef" ref="containerRef"></div>
+</template>
+
+<script setup lang="ts">
+import { ref, onMounted, computed, watch, onBeforeUnmount } from 'vue'
+import { TopoEditorThree } from '@/pages/TopoEditor/TopoEditorThree'
+import { useElementSize, watchDebounced } from '@vueuse/core'
+
+let topoEditorThree: TopoEditorThree | null = null
+
+const containerRef = ref<HTMLDivElement | null>(null)
+const elmSize = useElementSize(containerRef)
+
+watchDebounced(
+  () => [elmSize.width.value, elmSize.height.value],
+  ([newWidth, newHeight]) => {
+    if (newWidth && newHeight) {
+      topoEditorThree?.updateSize(newWidth, newHeight)
+    }
+  },
+  { debounce: 100 },
+)
+
+onMounted(() => {
+  console.log('TopoCanvas onMounted')
+  if (containerRef.value) {
+    topoEditorThree = new TopoEditorThree(containerRef.value)
+  }
+})
+onBeforeUnmount(() => {
+  topoEditorThree?.dispose()
+})
+</script>
+
+<style scoped lang="scss">
+.containerRef {
+  width: 100%;
+  height: 100%;
+  canvas {
+    width: 100%;
+    height: 100%;
+    display: block;
+  }
+}
+</style>
