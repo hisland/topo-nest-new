@@ -23,6 +23,9 @@ importers:
       three:
         specifier: ^0.181.1
         version: 0.181.1
+      tree-walk-util:
+        specifier: ^3.0.1
+        version: 3.0.1
       vite-plugin-vite3-dir-list:
         specifier: ^1.5.2
         version: 1.5.2
@@ -2406,6 +2409,9 @@ packages:
   tr46@6.0.0:
     resolution: {integrity: sha512-bLVMLPtstlZ4iMQHpFHTR7GAGj2jxi8Dg0s2h2MafAE4uSWF98FC/3MomU51iQAMf8/qDUbKWf5GxuvvVcXEhw==}
     engines: {node: '>=20'}
+
+  tree-walk-util@3.0.1:
+    resolution: {integrity: sha512-ICIxwe+ZAcpIsnTOLQX0wzx9NECQLsVDUAHlKFYbOpRQ+U0oJvXCjZ73oUYI5qv0lwG2lfthdLMURrDajoyqyg==}
 
   ts-api-utils@2.1.0:
     resolution: {integrity: sha512-CUgTZL1irw8u29bzrOD/nH85jqyc74D6SshFgujOIA7osm2Rz7dYH77agkx7H4FBNxDq7Cjf+IjaX/8zwFW+ZQ==}
@@ -4887,6 +4893,8 @@ snapshots:
   tr46@6.0.0:
     dependencies:
       punycode: 2.3.1
+
+  tree-walk-util@3.0.1: {}
 
   ts-api-utils@2.1.0(typescript@5.9.3):
     dependencies:

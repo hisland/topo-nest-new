@@ -1,5 +1,10 @@
 import * as THREE from 'three'
 
+let count = 0
+export function getUuiD(prefix: string): string {
+  return `${prefix}_${Date.now()}_${count++}`
+}
+
 export type CallbackFn = (delta: number, elapsedTime: number) => void
 export function createDynamicFrameLimiter(fps = 30) {
   const clock = new THREE.Clock() // 创建时钟

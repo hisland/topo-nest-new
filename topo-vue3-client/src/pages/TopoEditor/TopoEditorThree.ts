@@ -7,17 +7,15 @@ export class TopoEditorThree {
   private webglRenderer: THREE.WebGLRenderer
   private scene: THREE.Scene
   private camera: THREE.PerspectiveCamera
-  private objects: THREE.Object3D[] = []
-  private lights: THREE.Light[] = []
-  private animationFrameId: number | null = null
-  private isPlaying = false
-  private isPaused = false
-  private isStopped = false
-  private isInitialized = false
+  private nodeGroup: THREE.Group
+  private lineGroup: THREE.Group
+  private mesaGroup: THREE.Group
+  private textAreaGroup: THREE.Group
   private domElement: HTMLDivElement | null = null
   private frameLimiter: ReturnType<typeof createDynamicFrameLimiter>
 
   constructor(container: HTMLDivElement, width: number, height: number) {
+    console.log('TopoEditorThree constructor 1')
     const scene = new THREE.Scene()
     const camera = new THREE.PerspectiveCamera(45, width / height, 1, 15000)
     const webglRenderer = new THREE.WebGLRenderer({
@@ -55,7 +53,7 @@ export class TopoEditorThree {
     camera.attach(pointLight)
 
     const ambientLight = new THREE.AmbientLight(0xffffff, 0.8)
-    scene.add(ambientLight)
+    scene.attach(ambientLight)
 
     //坐标轴辅助
     const axesHelper = new THREE.AxesHelper(1000)
@@ -82,12 +80,26 @@ export class TopoEditorThree {
     container.appendChild(webglRenderer.domElement)
     container.appendChild(stats.dom)
 
+    const nodeGroup = new THREE.Group()
+    const lineGroup = new THREE.Group()
+    const mesaGroup = new THREE.Group()
+    const textAreaGroup = new THREE.Group()
+    scene.attach(nodeGroup)
+    scene.attach(lineGroup)
+    scene.attach(mesaGroup)
+    scene.attach(textAreaGroup)
+
+    this.nodeGroup = nodeGroup
+    this.lineGroup = lineGroup
+    this.mesaGroup = mesaGroup
+    this.textAreaGroup = textAreaGroup
+
     this.domElement = container
     this.scene = scene
     this.camera = camera
     this.webglRenderer = webglRenderer
     this.frameLimiter = frameLimiter
-    console.log('TopoEditorThree init ok')
+    console.log('TopoEditorThree constructor 2')
   }
 
   updateSize(width: number, height: number) {

@@ -6,6 +6,9 @@
 import { ref, onMounted, computed, watch, onBeforeUnmount } from 'vue'
 import { TopoEditorThree } from '@/pages/TopoEditor/TopoEditorThree'
 import { useElementSize, watchDebounced } from '@vueuse/core'
+import { useTopoEditorData } from '../useTopoEditorData'
+
+const topoEditorData = useTopoEditorData()
 
 let topoEditorThree: TopoEditorThree | null = null
 
@@ -20,19 +23,22 @@ watchDebounced(
       topoEditorThree?.updateSize(newWidth, newHeight)
     }
   },
-  { debounce: 100 },
+  {
+    immediate: false,
+    debounce: 100,
+  },
 )
 
 onMounted(() => {
-  console.log('TopoCanvas onMounted')
+  console.log('TopoCanvas onMounted 123')
   if (containerRef.value) {
-    console.log('TopoCanvas onMounted elmSize.width.value', elmSize.width.value)
-    console.log('TopoCanvas onMounted elmSize.height.value', elmSize.height.value)
+    console.log('TopoCanvas onMounted elmSize', elmSize.width.value, elmSize.height.value)
     topoEditorThree = new TopoEditorThree(
       containerRef.value,
       elmSize.width.value,
       elmSize.height.value,
     )
+    topoEditorData.setThree(topoEditorThree)
   }
 })
 onBeforeUnmount(() => {

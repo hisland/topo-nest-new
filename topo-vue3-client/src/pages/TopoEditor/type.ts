@@ -39,6 +39,7 @@ export type SceneCfg = {
 
 export type TopoNodeType =
   | {
+      id: string
       nodeType: 'group'
       children: TopoNodeType[]
     }
@@ -64,6 +65,7 @@ export type TopoNodeType =
       bizData: string
     }
   | {
+      id: string
       nodeType: 'topoRef'
       refId: string
       position: [number, number, number]

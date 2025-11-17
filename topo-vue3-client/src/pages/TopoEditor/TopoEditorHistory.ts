@@ -5,15 +5,17 @@ export class TopoEditorHistory {
   constructor(container: HTMLDivElement) {}
 
   canUndo() {
-    return this.index > 0
+    return this.undoStack.length > 0
   }
   canRedo() {
-    return this.index < this.stack.length - 1
+    return this.redoStack.length > 0
   }
 
   push(command: () => void) {}
+
   undo() {}
   redo() {}
+
   clear() {
     this.undoStack = []
     this.redoStack = []

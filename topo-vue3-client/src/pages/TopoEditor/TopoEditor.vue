@@ -1,5 +1,5 @@
 <template>
-  <LayoutUpDown style="height: 100%">
+  <LayoutUpDown style="height: 100%" v-if="isLoaded">
     <template #up>
       <TopBar />
     </template>
@@ -36,9 +36,11 @@ import LayoutLeftRight from '@/components/LayoutLeftRight/LayoutLeftRight.vue'
 import { useTopoEditorData } from './useTopoEditorData'
 const topoEditorData = useTopoEditorData()
 
+const isLoaded = ref(false)
 onMounted(async () => {
   await topoEditorData.loadTopoData()
   console.log('topoEditorData: ', topoEditorData.topoData)
+  isLoaded.value = true
 })
 </script>
 
